@@ -1,12 +1,17 @@
 <?php
+session_start();
 include("../config/conexion.php");
 
 if ($_POST) {
     $nombre = $_POST['nombre'];
     $email = $_POST['email'];
+    $docente_id = $_SESSION['id'];
 
-    $sql = "INSERT INTO usuarios (nombre, email, rol, contrasena)
-            VALUES ('$nombre', '$email', 2, '1234')";
+    $sql = "INSERT INTO usuarios 
+    (nombre, email, rol, contrasena, usuario_id_creacion, fecha_creacion, hora_creacion)
+    VALUES 
+    ('$nombre', '$email', 2, '1234', '$docente_id', NOW(), CURTIME())";
+
     $conn->query($sql);
 }
 
@@ -16,8 +21,8 @@ $result = $conn->query("SELECT * FROM usuarios WHERE rol=2");
 <h2>Estudiantes</h2>
 
 <form method="POST">
-    Nombre: <input name="nombre">
-    Email: <input name="email">
+    Nombre: <input name="nombre" required>
+    Email: <input name="email" required>
     <button>Guardar</button>
 </form>
 
